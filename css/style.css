@@ -241,10 +241,11 @@ aside {
 border-left: 6px solid hsl(37, 91%, 55%);
 }
 .card {
-padding: 1rem 1.5rem;
-margin: 1rem 0;
+  padding: 1rem 1.5rem;
+  margin: 1rem 0;
 
-border: 1px solid #d5dde8;
+  border: 1px solid #d5dde8;
+  border-left: 4px solid hsl(25, 95%, 53%); /* Overrides the left side with 4px accent color */
 }
 .card img,
 video {
@@ -294,4 +295,10 @@ padding: 0.5rem;
 /* ---------- Lists ---------- */
 ul ul {
 list-style-type: square; /* like type=&quot;square&quot; */
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
