@@ -8,13 +8,53 @@ Portfolio stylesheet — Beka Solomon
    Light    #f1f5f9           (cool off-white background)
 */
 
+/* ---------- Reset ---------- */
+* {
+box-sizing: border-box; /* width includes padding and border */
+}
+
 /* -------- Base -------- */
 body {
+  margin: 0;
   background-color: #f1f5f9;
   color: rgb(15, 23, 42);
   font-family: 'Poppins', Arial, sans-serif; /* Use standard quotes */
   font-size: 1rem;
   line-height: 1.6; /* 1.6 x the font size: easier to read */
+}
+
+/* ---------- Layout ---------- */
+main {
+max-width: 900px;
+margin: 0 auto;
+padding: 0 1rem;
+}
+header {
+text-align: center;
+padding: 2rem 1rem;
+}
+footer {
+text-align: center;
+padding: 1.5rem 1rem;
+margin-top: 3rem;
+}
+
+#logo,
+header img {
+display: block;
+margin: 0 auto 1rem;
+}
+
+header img {
+border: 4px solid white;
+border-radius: 50%; /* rounds the corners into a circle */
+}
+
+nav a {
+display: inline-block;
+padding: 0.5rem 1rem;
+margin: 0.25rem;
+border: 2px solid #1f5fa8;
 }
 
 /* ---------- Headings ---------- */
