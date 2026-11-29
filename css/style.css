@@ -182,3 +182,7 @@ background-color: #eef2f7;
 .card:hover {
   background-color: #e2e8f0; /* A slightly darker, soft slate color */
 }
+
+main a[href$=".html"]::after {
+  content: " →";
+}
