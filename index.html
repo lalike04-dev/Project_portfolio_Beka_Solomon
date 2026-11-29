@@ -36,8 +36,8 @@ ctx.fillText("BS", 60, 62);
 <h1>Beka Solomon</h1>
 <img src="image/Profie.png" alt="Portrait of Beka Solomon smiling"
 title="Beka Solomon" width="200" height="200">
-<p>Software Engineering student and aspiring web developer.</p>
-<button type="button"
+<p class="tagline">Software Engineering student and aspiring web developer.</p>
+<button type="button" class="btn"
 onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
 <dialog id="hireDialog">
 <h2>Available for internships</h2>
@@ -186,20 +186,20 @@ where the important content is &amp; helps screen readers.</p>
 <section id="projects">
 <h2 id="projects">Projects</h2>
 <p>Details of every project I have built. The summary table comes in Lab 7.</p>
-<article>
+<article class="card">
 <h3>Simple Calculator</h3>
 <img src="image/project-calculator.png" alt="Screenshot of the calculator showing 12
 + 30 = 42"
 width="400" height="250">
 <p>A calculator that adds, subtracts, multiplies and divides.</p>
 </article>
-<article>
+<article class="card">
 <h3>Library Management System</h3>
 <img src="image/project-library.png" alt="Screenshot of the library management system"
 width="400" height="250">
 <p>A console program for managing book records and checkout processes.</p>
 </article>
-<article>
+<article class="card">
 <h3>My First Program</h3>
 <p>The first thing I wrote in Python was <code>print("Hello, World!")</code>.
 Later I wrote this loop:</p>
@@ -361,8 +361,8 @@ min="1000" and step="500".>
 </fieldset>
 
 
-<button type="submit">Send Message</button>
-<button type="reset">Clear</button>
+<button type="submit" class="btn">Send Message</button>
+<button type="reset" class="btn btn-secondary">Clear</button>
 </form>
 <h3>Where I study</h3>
 <iframe src="https://www.google.com/maps?q=Addis+Ababa+Science+and+Technology+University&output=embed"
