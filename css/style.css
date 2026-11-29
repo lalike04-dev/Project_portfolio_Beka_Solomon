@@ -10,163 +10,176 @@ Portfolio stylesheet — Beka Solomon
 
 /* ---------- Reset ---------- */
 * {
-box-sizing: border-box; /* width includes padding and border */
-}
-
-header {
-background-image:url("../image/dot_tile.png"),
-linear-gradient(135deg, #1f5fa8, #0b2d55);
-background-repeat: repeat-x; /* Remember to remove this if you want the dots to fill the header again! */
-
-color: white;
-
+    box-sizing: border-box; /* width includes padding and border */
 }
 
 /* -------- Base -------- */
 body {
-  margin: 0;
-  background-color: #f1f5f9;
-  color: rgb(15, 23, 42);
-  font-family: 'Poppins', Arial, sans-serif; /* Use standard quotes */
-  font-size: 1rem;
-  line-height: 1.6; /* 1.6 x the font size: easier to read */
+    margin: 0;
+    background-color: #f1f5f9;
+    color: rgb(15, 23, 42);
+    font-family: 'Poppins', Arial, sans-serif; /* Use standard quotes */
+    font-size: 1rem;
+    line-height: 1.6; /* 1.6 x the font size: easier to read */
+}
+
+html {
+    font-size: 20px; /* 1rem = 20px everywhere */
 }
 
 /* ---------- Layout ---------- */
 main {
-max-width: 900px;
-margin: 0 auto;
-padding: 0 1rem;
+    max-width: 1200px; /* Changed from 900px during your readability test */
+    margin: 0 auto;
+    padding: 0 1rem;
 }
+
 header {
-text-align: center;
-padding: 2rem 1rem;
+    text-align: center;
+    padding: 2rem 1rem;
+    /* Lab 20: Gradient header with a pattern */
+    background-image: url("../image/dot_tile.png"),
+                      linear-gradient(160deg, #0f766e, rgb(15, 23, 42)); 
+    color: white;
 }
+
 footer {
-text-align: center;
-padding: 1.5rem 1rem;
-margin-top: 3rem;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-top: 3rem;
+    /* Lab 20: Dark footer */
+    background-color: #22313f;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 #logo,
 header img {
-display: block;
-margin: 0 auto 1rem;
+    display: block;
+    margin: 0 auto 1rem;
 }
 
 header img {
-border: 4px solid white;
-border-radius: 50%; /* rounds the corners into a circle */
+    border: 4px solid white;
+    border-radius: 50%; /* rounds the corners into a circle */
 }
 
 label[for^="lvl"] {
-display: inline-block;
-width: 7rem;
+    display: inline-block;
+    width: 7rem;
 }
 
 nav a {
-display: inline-block;
-padding: 0.5rem 1rem;
-margin: 0.25rem;
-border: 2px solid #1f5fa8;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.25rem;
+    border: 2px solid #1f5fa8;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
 }
 
 /* ---------- Headings ---------- */
 h1, h2, h3 {
-line-height: 1.2;
-font-weight: 600;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+h1 {
+    color: #0f766e;
+    text-align: center;
+    font-weight: 700; /* Overrides the 600 above */
+    font-size: 2.5rem; /* 50px based on html font-size */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.8rem;
+}
+
+h3 {
+    color: hsl(190, 50%, 34%);
+    font-size: 1.2rem;
+}
+
+/* ---------- Text & Links ---------- */
+a {
+    color: #0f766e;
+    text-decoration: none; /* removes the underline */
+}
+
+blockquote {
+    font-size: 1.2em;
+    font-style: italic;
+}
+
+code, pre {
+    font-family: 'Courier New', monospace;
+}
+
+mark {
+    background-color: hsla(25, 95%, 53%, 0.35); /* see-through orange */
 }
 
 /* ---------- Components ---------- */
 .tagline {
-text-align: center;
-font-size: 1.2rem;
-color: #8f4843;
-letter-spacing: 1px;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #8f4843;
+    letter-spacing: 1px;
 }
+
 .btn {
-background-color: #e3e4e4;
-color: rgb(37, 137, 155);
-font-family: inherit; /* buttons do not inherit fonts by default */
-font-size: 1rem;
-border: none;
-cursor: pointer;
+    background-color: #e3e4e4; /* Fallback color */
+    background-image: linear-gradient(to bottom, #0f766e, #0a544e); /* Lab 20 Gradient */
+    color: white; 
+    font-family: inherit; 
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    padding: 0.6rem 1.2rem;
+    margin: 0.5rem 0.25rem 0 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
+
 .btn-secondary {
-background-color: #e3e4e4;
+    background-color: #e3e4e4;
+    background-image: none; /* Removes the teal gradient */
+    color: rgb(37, 137, 155);
 }
+
 .card {
-background-color: white;
+    background-color: white;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+    border: 1px solid #d5dde8;
+    border-left: 4px solid hsl(25, 95%, 53%); /* Accent left border */
 }
 
-#contact {
-background-color: #e8eef6;;
+.card img,
+video {
+    display: block;
+    max-width: 100%; /* never wider than the card */
+    height: auto; /* keep the proportions */
+    opacity: 0.85;
 }
 
-/* descendant: every link inside the menu */
-nav a {
-font-weight:600;
-text-transform: uppercase;
-font-size: 0.9rem;
+.card:hover img {
+    opacity: 1;
 }
 
-/* child: only paragraphs directly inside a card */
-.card > p {
-color: #5a6b7d;
+iframe {
+    display: block;
+    max-width: 100%; 
 }
 
-/* adjacent sibling: the first paragraph after each section heading */
-h2 + p {
-font-size: 1.1rem;
+fieldset {
+    margin: 0 0 1rem;
+    padding: 1rem;
+    border: 2px solid #d5dde8;
 }
-/* general sibling: every label after a legend in the same fieldset */
-legend ~ label {
-font-weight: 600;
-}
-
-h1 {
-  color: #0f766e;
-  text-align: center;
-  font-weight: 700;
-  font-size: 6vw;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-}
-
-h2 {
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 600;
-}
-
-h3 {
-color: hsl(190, 50%, 34%); /* the same blue in HSL */
-}
-
-a {
-  color: #0f766e;
-  text-decoration: none; /* removes the underline */
-}
-
-blockquote {
-  font-size: 1.2em; /* 1.2 x the size of its parent */
-  font-style: italic;
-}
-
-code, pre {
-  font-family: 'Courier New', monospace;
-}
-
-mark {
-  background-color: hsla(25, 95%, 53%, 0.35); /* see-through orange */
-}
-
-html {
-  font-size: 20px; /* 1rem = 16px everywhere */
-}
-
-h1 { font-size: 2.5rem; } /* 40px */
-h2 { font-size: 1.8rem; } /* about 29px */
-h3 { font-size: 1.2rem; } /* about 19px */
 
 /* ---------- Forms ---------- */
 input[type="text"],
@@ -175,155 +188,148 @@ input[type="number"],
 input[type="date"],
 select,
 textarea {
-border: 2px solid #1f5fa8;
-font-family: inherit;
-font-size: 1rem;
+    border: 2px solid #1f5fa8;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.4rem;
 }
 
 abbr[title] {
-cursor: help;
-text-decoration: underline dotted;
-}
-[class*="btn"] {
-text-transform: uppercase;
-letter-spacing: 1px;
+    cursor: help;
+    text-decoration: underline dotted;
 }
 
-/* ---------- Link icons ---------- */
-a[href^="https"]::after {
-content: "↗" ; /* leaves this site */
-}
-a[href^="mailto"]::before {
-content: "✉";
-}
-a[href^="tel"]::before {
-content: "☎";
-}
-a[download]::before {
-content: "⬇";
-}
-
-h2::before {
-content: "//";
-color: hsl(37, 91%, 55%); /* accent orange */
-}
-h2 + p::first-line {
-font-weight: 600;
-}
-
-/* ---------- Link states ---------- */
-a:link { color: #1f5fa8; } /* not visited yet */
-a:visited { color: #6a3fa0; } /* already visited */
-a:hover { color: hsl(37, 91%, 45%); text-decoration: underline; }
-a:active { color: #b03a2e; } /* while the mouse button is down */
-
-.btn:hover {
-background-color: #174a84; /* darker blue */
-}
-.btn-secondary:hover {
-background-color: #445566;
-}
-
-/* first step of every ordered list */
-ol li:first-child {
-font-weight: 600;
-}
-/* striped table rows */
-tbody tr:nth-child(even) {
-background-color: #eef2f7;
-}
-
-.card:hover {
-  background-color: #e2e8f0; /* A slightly darker, soft slate color */
-}
-
-main a[href$=".html"]::after {
-  content: " →";
-}
-
+/* ---------- Sections & Aside ---------- */
 section,
 aside {
-margin: 2rem 0;
-padding: 1.5rem;
+    margin: 2rem 0;
+    padding: 1.5rem;
 }
+
+#contact {
+    background-color: #e8eef6;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+                      url("../image/contact.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
 aside {
-border-left: 6px solid hsl(37, 91%, 55%);
-}
-.card {
-  padding: 1rem 1.5rem;
-  margin: 1rem 0;
-
-  border: 1px solid #d5dde8;
-  border-left: 4px solid hsl(25, 95%, 53%); /* Overrides the left side with 4px accent color */
-}
-.card img,
-video {
-display: block;
-max-width: 100%; /* never wider than the card */
-height: auto; /* keep the proportions */
-}
-iframe {
-display: block;
-max-width: 100%; /* no height: auto here, iframes have no natural height */
-}
-.btn {
-padding: 0.6rem 1.2rem;
-margin: 0.5rem 0.25rem 0 0;
-}
-fieldset {
-margin: 0 0 1rem;
-padding: 1rem;
-border: 2px solid #d5dde8;
-}
-input[type="text"],
-input[type="email"],
-input[type="number"],
-input[type="date"],
-select,
-textarea {
-padding: 0.4rem;
+    border-left: 6px solid hsl(37, 91%, 55%);
+    background-image: radial-gradient(circle at top left, #fff3dc, white 70%);
 }
 
-/* ---------- Tables ---------- */
+dialog::backdrop {
+    background-color: rgba(11, 45, 85, 0.6); /* blue-tinted dimming */
+}
+
+/* ---------- Tables & Lists ---------- */
 table {
-border-collapse: collapse; /* one line between cells, like cellspacing=&quot;0&quot; */
-margin: 1rem 0;
-background-color: white;
+    border-collapse: collapse; 
+    margin: 1rem 0;
+    background-color: white;
 }
-th,
-td {
-border: 1px solid #c5d0de; /* like border=&quot;1&quot; */
-padding: 0.5rem 0.75rem; /* like cellpadding */
+
+th, td {
+    border: 1px solid #c5d0de; 
+    padding: 0.5rem 0.75rem; 
 }
 
 caption {
-
-font-weight: 600;
-padding: 0.5rem;
+    font-weight: 600;
+    padding: 0.5rem;
 }
-/* ---------- Lists ---------- */
+
+tbody tr:nth-child(even) {
+    background-color: #eef2f7; /* striped table rows */
+}
+
 ul ul {
-list-style-type: square; /* like type=&quot;square&quot; */
+    list-style-type: square; 
 }
 
-main {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
+ol li:first-child {
+    font-weight: 600;
 }
 
+/* ---------- Combinators ---------- */
+.card > p {
+    color: #5a6b7d;
+}
+
+h2 + p {
+    font-size: 1.1rem;
+}
+
+h2 + p::first-line {
+    font-weight: 600;
+}
+
+legend ~ label {
+    font-weight: 600;
+}
+
+/* ---------- Link icons & Pseudo-elements ---------- */
+a[href^="https"]::after {
+    content: "↗" ; 
+}
+
+a[href^="mailto"]::before {
+    content: "✉";
+}
+
+a[href^="tel"]::before {
+    content: "☎";
+}
+
+a[download]::before {
+    content: "⬇";
+}
+
+h2::before {
+    content: "//";
+    color: hsl(37, 91%, 55%); 
+}
+
+/* More specific selector so it skips the menu */
+main a[href$=".html"]::after {
+    content: " →";
+}
+
+/* ---------- Link states ---------- */
+a:link { color: #1f5fa8; } 
+a:visited { color: #6a3fa0; } 
+a:hover { color: hsl(37, 91%, 45%); text-decoration: underline; }
+a:active { color: #b03a2e; } 
+
+.btn:hover {
+    background-color: #174a84; 
+}
+
+.btn-secondary:hover {
+    background-color: #445566;
+}
+
+.card:hover {
+    background-color: #e2e8f0; 
+}
+
+/* ==========================================
+   Specificity Fixes for Header (Lab 17 & Lab 20)
+   ========================================== */
 
 header h1 {
-    color: white;                    /* beats h1 (1 point) */
+    color: white; /* beats h1 */
 }
 
 header .tagline {
-    color: rgba(255, 98, 0, 0.922); /* 85% white */
+    color: rgba(255, 98, 0, 0.922); /* Your custom orange */
 }
 
 header nav a:link,
 header nav a:visited {
-    color: rgb(252, 194, 2);                    /* beats a:link (11 points) */
+    color: rgb(252, 194, 2); /* Your custom yellow */
     border-color: rgba(255, 255, 255, 0.6);
 }
 
@@ -334,57 +340,5 @@ header nav a:hover {
 header .btn {
     background-color: hsl(37, 91%, 55%);
     color: #22313f;
-}
-
-/* ---------- Contact ---------- */
-#contact {
-background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255,
-0.88)),
-url("../image/contact.jpg");
-background-size: cover;
-background-position: center;
-background-attachment: fixed;
-}
-aside {
-background-image: radial-gradient(circle at top left, #fff3dc, white 70%);
-}
-footer {
-background-color: #22313f;
-color: rgba(255, 255, 255, 0.8);
-}
-dialog::backdrop {
-background-color: rgba(11, 45, 85, 0.6); /* blue-tinted dimming */
-}
-.card img {
-opacity: 0.85;
-}
-.card:hover img {
-opacity: 1;
-}
-
-header {
-    background-image: url("../image/dot_tile.png"),
-                      linear-gradient(160deg, #0f766e, rgb(15, 23, 42)); /* Changed angle and palette colors */
-    background-repeat: repeat-x;
-    color: white;
-}
-
-.btn {
-    background-color: #e3e4e4; /* Fallback color */
-    background-image: linear-gradient(to bottom, #0f766e, #0a544e); /* Primary to darker teal */
-    color: white; /* Changed text to white to read well on the dark gradient */
-    font-family: inherit;
-    font-size: 1rem;
-    border: none;
-    cursor: pointer;
-    padding: 0.6rem 1.2rem;
-    margin: 0.5rem 0.25rem 0 0;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-header .btn {
-    background-color: hsl(37, 91%, 55%);
-    color: #22313f;
-    background-image: none; /* THIS is the fix: removes the new gradient */
+    background-image: none; /* This forces the Hire Me button back to solid orange */
 }
