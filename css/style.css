@@ -1,0 +1,58 @@
+/* ==========================================
+Portfolio stylesheet — Beka Solomon
+========================================== */
+/* Palette (Modern Teal & Coral)
+   Primary  #0f766e           (teal, fresh & modern)
+   Dark     rgb(15, 23, 42)   (slate, for text)
+   Accent   hsl(25, 95%, 53%) (coral, for buttons/highlights)
+   Light    #f1f5f9           (cool off-white background)
+*/
+
+/* -------- Base -------- */
+body {
+  background-color: #f1f5f9;
+  color: rgb(15, 23, 42);
+  font-family: 'Poppins', Arial, sans-serif; /* Use standard quotes */
+  font-size: 1rem;
+  line-height: 1.6; /* 1.6 x the font size: easier to read */
+}
+
+h1 {
+  color: #0f766e;
+  text-align: center;
+  font-weight: 700;
+  font-size: 6vw;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+a {
+  color: #0f766e;
+  text-decoration: none; /* removes the underline */
+}
+
+blockquote {
+  font-size: 1.2em; /* 1.2 x the size of its parent */
+  font-style: italic;
+}
+
+code, pre {
+  font-family: 'Courier New', monospace;
+}
+
+mark {
+  background-color: hsla(25, 95%, 53%, 0.35); /* see-through orange */
+}
+
+html {
+  font-size: 20px; /* 1rem = 16px everywhere */
+}
+
+h1 { font-size: 2.5rem; } /* 40px */
+h2 { font-size: 1.8rem; } /* about 29px */
+h3 { font-size: 1.2rem; } /* about 19px */
