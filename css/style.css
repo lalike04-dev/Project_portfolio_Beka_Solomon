@@ -373,3 +373,63 @@ pre {
     width: 65%; 
     margin: 0 1rem 1rem 0;   /* space on the right and below, where the text is */ 
 } 
+
+/* ---------- Lab 22: Position, z-index, centring ---------- */ 
+body > nav { 
+position: sticky; 
+top: 0; 
+background-color: #0b2d55; 
+text-align: center; 
+padding: -3px; 
+} 
+a.back-to-top { 
+    position: fixed; 
+    bottom: 1.5rem; 
+    right: 1.5rem; 
+    background-color: hsl(37, 91%, 55%); 
+    color: #22313f; 
+    padding: 0.5rem 1rem; 
+    font-weight: 600; 
+} 
+.card { 
+    position: relative; 
+} 
+ 
+.badge { 
+    position: absolute; 
+    top: 0.75rem; 
+    right: 0.75rem; 
+    background-color: hsl(37, 91%, 55%); 
+    color: #22313f; 
+    font-size: 0.75rem; 
+    padding: 0.2rem 0.6rem; 
+    border-radius: 1rem; 
+} 
+body > nav { 
+    z-index: 100; 
+} 
+ 
+a.back-to-top { 
+    z-index: 100; 
+}
+.thanks-page { 
+    position: relative; 
+    min-height: 60vh;   /* 60% of the window height */ 
+} 
+ 
+.thanks-box { 
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    width: 90%; 
+    max-width: 420px; 
+    padding: 2rem; 
+    background-color: white; 
+    border: 1px solid #d5dde8; 
+    text-align: center; 
+} 
+nav a:hover {
+  position: relative;
+  top: -7px;
+}

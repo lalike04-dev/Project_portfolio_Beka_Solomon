@@ -13,7 +13,7 @@ developer, HTML">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-   <header>
+   <header id="top">
 <canvas id="logo" width="120" height="120">Beka Solomon logo</canvas>
  <script>
     const canvas = document.getElementById('logo');
@@ -48,6 +48,9 @@ download>download my CV</a>.</p>
 
 onclick="document.getElementById('hireDialog').close()">Close</button>
 </dialog>
+
+
+</header>
 <nav>
 <a href="#about">About</a> 
 <a href="#skills">Skills</a> 
@@ -56,8 +59,6 @@ onclick="document.getElementById('hireDialog').close()">Close</button>
 <a href="#contact">Contact</a> 
 <a href="projects.html">All Projects</a>
 </nav>
-
-</header>
     <hr>
     <main>
     <section id="about"><h2>About Me</h2>
@@ -194,7 +195,7 @@ width="400" height="250">
 <p>A calculator that adds, subtracts, multiplies and divides.</p>
 </article>
 <article class="card">
-<h3>Library Management System</h3>
+<h3>Library Management System <span class="badge">New</span></h3>
 <img src="image/project-library.png" alt="Screenshot of the library management system"
 width="400" height="250">
 <p>A console program for managing book records and checkout processes.</p>
@@ -371,7 +372,7 @@ width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" tit
 
 </section>
 
-
+<a href="#top" class="back-to-top">↑ Top</a> 
 </main>
 <footer>
 <p>&copy; 2026 Beka Solomon. All rights reserved.</p>
