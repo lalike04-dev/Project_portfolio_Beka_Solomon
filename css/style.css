@@ -1,12 +1,22 @@
 /* ==========================================
 Portfolio stylesheet — Beka Solomon
 ========================================== */
-/* Palette (Modern Teal & Coral)
-   Primary  #0f766e           (teal, fresh & modern)
-   Dark     rgb(15, 23, 42)   (slate, for text)
-   Accent   hsl(25, 95%, 53%) (coral, for buttons/highlights)
-   Light    #f1f5f9           (cool off-white background)
-*/
+
+/* ---------- Variables ---------- */
+:root {
+    --primary: #1f5fa8;
+    --primary-dark: #0b2d55;
+    --accent: hsl(37, 91%, 55%);
+    --text: #22313f;
+    --muted: #5a6b7d;
+    --bg: #f4f6f9;
+    --surface: white;
+    --border: #d5dde8;
+    --overlay: rgba(255, 255, 255, 0.88);
+    --glow: #fff3dc;
+    --space: 1rem;
+    --radius: 0.5rem; /* NEW VARIABLE ADDED HERE */
+}
 
 /* ---------- Reset ---------- */
 * {
@@ -17,7 +27,7 @@ Portfolio stylesheet — Beka Solomon
 body {
     margin: 0;
     background-color: #f1f5f9;
-    color: rgb(15, 23, 42);
+    color: var(--text);
     font-family: 'Poppins', Arial, sans-serif; /* Use standard quotes */
     font-size: 1rem;
     line-height: 1.6; /* 1.6 x the font size: easier to read */
@@ -31,7 +41,7 @@ html {
 main {
     max-width: 1200px; /* Changed from 900px during your readability test */
     margin: 0 auto;
-    padding: 0 1rem;
+    padding: 0 var(--space);
 }
 
 header {
@@ -72,7 +82,7 @@ nav a {
     display: inline-block;
     padding: 0.5rem 1rem;
     margin: 0.25rem;
-    border: 2px solid #1f5fa8;
+    border: 2px solid var(--primary);
     font-weight: 600;
     text-transform: uppercase;
     font-size: 0.9rem;
@@ -126,7 +136,7 @@ mark {
 .tagline {
     text-align: center;
     font-size: 1.2rem;
-    color: #8f4843;
+    color: var(--muted);
     letter-spacing: 1px;
 }
 
@@ -137,6 +147,7 @@ mark {
     font-family: inherit; 
     font-size: 1rem;
     border: none;
+    border-radius: var(--radius); /* APPLIED HERE */
     cursor: pointer;
     padding: 0.6rem 1.2rem;
     margin: 0.5rem 0.25rem 0 0;
@@ -151,11 +162,12 @@ mark {
 }
 
 .card {
-    background-color: white;
+    background-color: var(--surface);
     padding: 1rem 1.5rem;
     margin: 1rem 0;
-    border: 1px solid #d5dde8;
+    border: 1px solid var(--border);
     border-left: 4px solid hsl(25, 95%, 53%); /* Accent left border */
+    border-radius: var(--radius); /* APPLIED HERE */
 }
 
 .card img,
@@ -178,7 +190,7 @@ iframe {
 fieldset {
     margin: 0 0 1rem;
     padding: 1rem;
-    border: 2px solid #d5dde8;
+    border: 2px solid var(--border);
 }
 
 /* ---------- Forms ---------- */
@@ -188,10 +200,12 @@ input[type="number"],
 input[type="date"],
 select,
 textarea {
-    border: 2px solid #1f5fa8;
+    border: 2px solid var(--primary);
     font-family: inherit;
     font-size: 1rem;
     padding: 0.4rem;
+    background-color: var(--surface);
+    color: var(--text);
 }
 
 abbr[title] {
@@ -208,7 +222,7 @@ aside {
 
 #contact {
     background-color: #e8eef6;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+    background-image: linear-gradient(var(--overlay), var(--overlay)),
                       url("../image/contact.jpg");
     background-size: cover;
     background-position: center;
@@ -216,8 +230,8 @@ aside {
 }
 
 aside {
-    border-left: 6px solid hsl(37, 91%, 55%);
-    background-image: radial-gradient(circle at top left, #fff3dc, white 70%);
+    border-left: 6px solid var(--accent);
+    background-image: radial-gradient(circle at top left, var(--glow), var(--surface) 70%);
 }
 
 dialog::backdrop {
@@ -228,11 +242,11 @@ dialog::backdrop {
 table {
     border-collapse: collapse; 
     margin: 1rem 0;
-    background-color: white;
+    background-color: var(--surface);
 }
 
 th, td {
-    border: 1px solid #c5d0de; 
+    border: 1px solid var(--border); 
     padding: 0.5rem 0.75rem; 
 }
 
@@ -255,7 +269,7 @@ ol li:first-child {
 
 /* ---------- Combinators ---------- */
 .card > p {
-    color: #5a6b7d;
+    color: var(--muted);
 }
 
 h2 + p {
@@ -289,7 +303,7 @@ a[download]::before {
 
 h2::before {
     content: "//";
-    color: hsl(37, 91%, 55%); 
+    color: var(--accent); 
 }
 
 /* More specific selector so it skips the menu */
@@ -298,7 +312,7 @@ main a[href$=".html"]::after {
 }
 
 /* ---------- Link states ---------- */
-a:link { color: #1f5fa8; } 
+a:link { color: var(--primary); } 
 a:visited { color: #6a3fa0; } 
 a:hover { color: hsl(37, 91%, 45%); text-decoration: underline; }
 a:active { color: #b03a2e; } 
@@ -338,7 +352,7 @@ header nav a:hover {
 }
 
 header .btn {
-    background-color: hsl(37, 91%, 55%);
+    background-color: var(--accent);
     color: #22313f;
     background-image: none; /* This forces the Hire Me button back to solid orange */
 }
@@ -357,10 +371,10 @@ Chapter 3 Part II
 .card h3, 
 .card details { 
     clear: both;      /* start below the floated image */ 
-} 
+}
  
 .card { 
-    overflow: auto;   /* the card grows to wrap around its floated image */ 
+    overflow: auto;   /* the card grows to wrap around its floated image */
 }
 pre { 
     background-color: #22313f; 
@@ -378,7 +392,7 @@ pre {
 body > nav { 
 position: sticky; 
 top: 0; 
-background-color: #0b2d55; 
+background-color: var(--primary-dark); 
 text-align: center; 
 padding: -3px; 
 } 
@@ -386,20 +400,20 @@ a.back-to-top {
     position: fixed; 
     bottom: 1.5rem; 
     right: 1.5rem; 
-    background-color: hsl(37, 91%, 55%); 
+    background-color: var(--accent); 
     color: #22313f; 
     padding: 0.5rem 1rem; 
     font-weight: 600; 
 } 
 .card { 
     position: relative; 
-} 
+}
  
 .badge { 
     position: absolute; 
     top: 0.75rem; 
     right: 0.75rem; 
-    background-color: hsl(37, 91%, 55%); 
+    background-color: var(--accent); 
     color: #22313f; 
     font-size: 0.75rem; 
     padding: 0.2rem 0.6rem; 
@@ -407,7 +421,7 @@ a.back-to-top {
 } 
 body > nav { 
     z-index: 100; 
-} 
+}
  
 a.back-to-top { 
     z-index: 100; 
@@ -415,7 +429,7 @@ a.back-to-top {
 .thanks-page { 
     position: relative; 
     min-height: 60vh;   /* 60% of the window height */ 
-} 
+}
  
 .thanks-box { 
     position: absolute; 
@@ -425,8 +439,9 @@ a.back-to-top {
     width: 90%; 
     max-width: 420px; 
     padding: 2rem; 
-    background-color: white; 
-    border: 1px solid #d5dde8; 
+    background-color: var(--surface);
+    border: 1px solid var(--border); 
+    border-radius: var(--radius); /* APPLIED HERE */
     text-align: center; 
 } 
 nav a:hover {
@@ -441,18 +456,18 @@ header {
     justify-content: center; 
     align-items: center; 
     gap: 2rem; 
-} 
+}
  
 #logo, 
 header img { 
     margin: 0;          /* flexbox handles the centring now */ 
-} 
+}
  
 .hero-text, 
 .hero-text h1, 
 .hero-text .tagline { 
     text-align: left; 
-} 
+}
  
 .hero-text h1 { 
     margin: 0 0 0.5rem; 
@@ -462,14 +477,14 @@ body > nav {
     display: flex; 
     flex-flow: row wrap;          /* direction + wrap in one line */ 
     justify-content: center; 
-} 
+}
  
 footer { 
     display: flex; 
     flex-wrap: wrap; 
     justify-content: space-between;   /* first item left, last item right */ 
     align-items: center; 
-} 
+}
  
 footer p { 
     margin: 0.25rem 0; 
@@ -482,8 +497,9 @@ gap: 0.75rem;
 .contact-links p { 
 margin: 0; 
 padding: 0.4rem 0.8rem; 
-background-color: white; 
-border: 1px solid #d5dde8; 
+background-color: var(--surface);
+border: 1px solid var(--border); 
+border-radius: var(--radius); /* APPLIED HERE */
 } 
 .skills{
     align-items: center;
@@ -493,7 +509,7 @@ border: 1px solid #d5dde8;
     display: grid; 
     grid-template-columns: repeat(3, 1fr); 
     gap: 1.5rem; 
-} 
+}
  
 .project-grid .card { 
     margin: 0;   /* the gap does the spacing now */ 
@@ -512,4 +528,13 @@ dl {
 
 dd {
   margin-left: 0;
+}
+
+h2 { 
+    color: var(--primary); 
+} 
+ 
+.badge { 
+    color: var(--badge-text, white);   /* white is the fallback if --badge-text is 
+not defined */ 
 }
