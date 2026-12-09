@@ -26,7 +26,8 @@ Portfolio stylesheet — Beka Solomon
 /* -------- Base -------- */
 body {
     margin: 0;
-    background-color: #f1f5f9;
+    /* CORRECTED: Now uses variable so it changes in dark mode */
+    background-color: var(--bg); 
     color: var(--text);
     font-family: 'Poppins', Arial, sans-serif; /* Use standard quotes */
     font-size: 1rem;
@@ -39,7 +40,7 @@ html {
 
 /* ---------- Layout ---------- */
 main {
-    max-width: 1200px; /* Changed from 900px during your readability test */
+    max-width: 1200px; 
     margin: 0 auto;
     padding: 0 var(--space);
 }
@@ -66,6 +67,8 @@ footer {
 header img {
     display: block;
     margin: 0 auto 1rem;
+    /* Lab 27: Spin the logo once */
+    animation: spin 1s ease-out;
 }
 
 header img {
@@ -95,10 +98,11 @@ h1, h2, h3 {
 }
 
 h1 {
-    color: #0f766e;
+    /* CORRECTED: Now uses variable so changing --primary restyles the site */
+    color: var(--primary); 
     text-align: center;
-    font-weight: 700; /* Overrides the 600 above */
-    font-size: 2.5rem; /* 50px based on html font-size */
+    font-weight: 700; 
+    font-size: 2.5rem; 
     text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
@@ -115,8 +119,9 @@ h3 {
 
 /* ---------- Text & Links ---------- */
 a {
-    color: #0f766e;
-    text-decoration: none; /* removes the underline */
+    /* CORRECTED: Now uses variable */
+    color: var(--primary);
+    text-decoration: none; 
 }
 
 blockquote {
@@ -141,8 +146,8 @@ mark {
 }
 
 .btn {
-    background-color: #e3e4e4; /* Fallback color */
-    background-image: linear-gradient(to bottom, #0f766e, #0a544e); /* Lab 20 Gradient */
+    background-color: #e3e4e4; 
+    background-image: linear-gradient(to bottom, #0f766e, #0a544e); 
     color: white; 
     font-family: inherit; 
     font-size: 1rem;
@@ -157,7 +162,7 @@ mark {
 
 .btn-secondary {
     background-color: #e3e4e4;
-    background-image: none; /* Removes the teal gradient */
+    background-image: none; 
     color: rgb(37, 137, 155);
 }
 
@@ -166,16 +171,20 @@ mark {
     padding: 1rem 1.5rem;
     margin: 1rem 0;
     border: 1px solid var(--border);
-    border-left: 4px solid hsl(25, 95%, 53%); /* Accent left border */
+    border-left: 4px solid hsl(25, 95%, 53%); 
     border-radius: var(--radius);
+    /* Lab 27: Card lift transition */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card img,
 video {
     display: block;
-    max-width: 100%; /* never wider than the card */
-    height: auto; /* keep the proportions */
+    max-width: 100%; 
+    height: auto; 
     opacity: 0.85;
+    /* Lab 27: Image hover transition */
+    transition: opacity 0.3s ease;
 }
 
 .card:hover img {
@@ -221,7 +230,8 @@ aside {
 }
 
 #contact {
-    background-color: #e8eef6;
+    /* CORRECTED: Now uses variable for dark mode safety */
+    background-color: var(--bg); 
     background-image: linear-gradient(var(--overlay), var(--overlay)),
                       url("../image/contact.jpg");
     background-size: cover;
@@ -235,7 +245,7 @@ aside {
 }
 
 dialog::backdrop {
-    background-color: rgba(11, 45, 85, 0.6); /* blue-tinted dimming */
+    background-color: rgba(11, 45, 85, 0.6); 
 }
 
 /* ---------- Tables & Lists ---------- */
@@ -256,7 +266,7 @@ caption {
 }
 
 tbody tr:nth-child(even) {
-    background-color: #eef2f7; /* striped table rows */
+    background-color: #eef2f7; 
 }
 
 ul ul {
@@ -306,7 +316,6 @@ h2::before {
     color: var(--accent); 
 }
 
-/* More specific selector so it skips the menu */
 main a[href$=".html"]::after {
     content: " →";
 }
@@ -316,6 +325,11 @@ a:link { color: var(--primary); }
 a:visited { color: #6a3fa0; } 
 a:hover { color: hsl(37, 91%, 45%); text-decoration: underline; }
 a:active { color: #b03a2e; } 
+
+/* Lab 27: Smooth hover colours for buttons and links */
+.btn, nav a {
+    transition: background-color 0.3s ease;
+}
 
 .btn:hover {
     background-color: #174a84; 
@@ -330,20 +344,19 @@ a:active { color: #b03a2e; }
 }
 
 /* ==========================================
-   Specificity Fixes for Header (Lab 17 & Lab 20)
+   Specificity Fixes for Header 
    ========================================== */
-
 header h1 {
-    color: white; /* beats h1 */
+    color: white; 
 }
 
 header .tagline {
-    color: rgba(255, 98, 0, 0.922); /* Your custom orange */
+    color: rgba(255, 98, 0, 0.922); 
 }
 
 header nav a:link,
 header nav a:visited {
-    color: rgb(252, 194, 2); /* Your custom yellow */
+    color: rgb(252, 194, 2); 
     border-color: rgba(255, 255, 255, 0.6);
 }
 
@@ -354,7 +367,7 @@ header nav a:hover {
 header .btn {
     background-color: var(--accent);
     color: #22313f;
-    background-image: none; /* This forces the Hire Me button back to solid orange */
+    background-image: none; 
 }
 
 /* ========================================== 
@@ -365,16 +378,16 @@ Chapter 3 Part II
 .screenshot { 
     float: left; 
     width: 45%; 
-    margin: 0 1.5rem 1rem 0;   /* space on the right and below, where the text is */ 
+    margin: 0 1.5rem 1rem 0; 
 } 
 
 .card h3, 
 .card details { 
-    clear: both;      /* start below the floated image */ 
+    clear: both; 
 }
  
 .card { 
-    overflow: auto;   /* the card grows to wrap around its floated image */
+    overflow: auto; 
 }
 pre { 
     background-color: #22313f; 
@@ -385,16 +398,16 @@ pre {
 .audio{ 
     float: right; 
     width: 65%; 
-    margin: 0 1rem 1rem 0;   /* space on the right and below, where the text is */ 
+    margin: 0 1rem 1rem 0; 
 } 
 
 /* ---------- Lab 22: Position, z-index, centring ---------- */ 
 body > nav { 
-position: sticky; 
-top: 0; 
-background-color: var(--primary-dark); 
-text-align: center; 
-padding: -3px; 
+    position: sticky; 
+    top: 0; 
+    background-color: var(--primary-dark); 
+    text-align: center; 
+    padding: -3px; 
 } 
 a.back-to-top { 
     position: fixed; 
@@ -404,6 +417,8 @@ a.back-to-top {
     color: #22313f; 
     padding: 0.5rem 1rem; 
     font-weight: 600; 
+    /* Your turn: Bounce animation */
+    animation: bounce 1s infinite alternate;
 } 
 .card { 
     position: relative; 
@@ -418,6 +433,8 @@ a.back-to-top {
     font-size: 0.75rem; 
     padding: 0.2rem 0.6rem; 
     border-radius: 1rem; 
+    /* Lab 27: Badge pulse animation */
+    animation: pulse 1.5s ease-in-out infinite;
 } 
 body > nav { 
     z-index: 100; 
@@ -428,7 +445,7 @@ a.back-to-top {
 }
 .thanks-page { 
     position: relative; 
-    min-height: 60vh;   /* 60% of the window height */ 
+    min-height: 60vh; 
 }
  
 .thanks-box { 
@@ -448,6 +465,15 @@ nav a:hover {
   position: relative;
   top: -7px;
 }
+
+/* Lab 27: Card lift on hover */
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); 
+    }
+}
+
 /* ---------- Lab 23: Flexbox ---------- */ 
 header { 
     display: flex; 
@@ -460,13 +486,18 @@ header {
  
 #logo, 
 header img { 
-    margin: 0;          /* flexbox handles the centring now */ 
+    margin: 0; 
 }
  
 .hero-text, 
 .hero-text h1, 
 .hero-text .tagline { 
     text-align: left; 
+}
+
+/* Lab 27: Fade header text in from below */
+.hero-text { 
+    animation: fadeUp 0.8s ease-out 0.2s both; 
 }
  
 .hero-text h1 { 
@@ -475,14 +506,14 @@ header img {
 
 body > nav { 
     display: flex; 
-    flex-flow: row wrap;          /* direction + wrap in one line */ 
+    flex-flow: row wrap; 
     justify-content: center; 
 }
  
 footer { 
     display: flex; 
     flex-wrap: wrap; 
-    justify-content: space-between;   /* first item left, last item right */ 
+    justify-content: space-between; 
     align-items: center; 
 }
  
@@ -490,16 +521,16 @@ footer p {
     margin: 0.25rem 0; 
 } 
 .contact-links { 
-display: flex; 
-flex-wrap: wrap; 
-gap: 0.75rem; 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 0.75rem; 
 } 
 .contact-links p { 
-margin: 0; 
-padding: 0.4rem 0.8rem; 
-background-color: var(--surface);
-border: 1px solid var(--border); 
-border-radius: var(--radius);
+    margin: 0; 
+    padding: 0.4rem 0.8rem; 
+    background-color: var(--surface);
+    border: 1px solid var(--border); 
+    border-radius: var(--radius);
 } 
 .skills{
     align-items: center;
@@ -512,7 +543,7 @@ border-radius: var(--radius);
 }
  
 .project-grid .card { 
-    margin: 0;   /* the gap does the spacing now */ 
+    margin: 0; 
 } 
 .skills-grid { 
     display: grid; 
@@ -535,18 +566,17 @@ h2 {
 } 
  
 .badge { 
-    color: var(--badge-text, white);   /* white is the fallback if --badge-text is 
-not defined */ 
+    color: var(--badge-text, white); 
 }
 
 /* ---------- Lab 26: Responsive design ---------- */
 img {
-    max-width: 100%;  /* never wider than its container */
+    max-width: 100%; 
     height: auto;
 }
 
 fieldset {
-    min-width: 0;     /* fieldsets refuse to shrink by default */
+    min-width: 0; 
 }
 
 select,
@@ -555,7 +585,7 @@ textarea {
 }
 
 .table-wrap {
-    overflow-x: auto; /* the table scrolls inside its own box */
+    overflow-x: auto; 
 }
 
 /* ---------- Part C — Media queries ---------- */
@@ -610,7 +640,7 @@ textarea {
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --primary: #6ea8ff;       /* lighter blue reads better on dark */
+        --primary: #6ea8ff; 
         --text: #e4e9f0;
         --muted: #a9b6c6;
         --bg: #0f1722;
@@ -630,5 +660,46 @@ textarea {
     .btn,
     nav a {
         min-height: 44px;
+    }
+}
+
+/* ==========================================
+   Lab 27 — Transitions and animations
+   ========================================== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Your turn: Bounce keyframes for the top button */
+@keyframes bounce {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+/* ---------- Part C — Respect visitors who turn motion off ---------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
     }
 }
