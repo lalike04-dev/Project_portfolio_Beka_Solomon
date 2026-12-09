@@ -15,7 +15,7 @@ Portfolio stylesheet — Beka Solomon
     --overlay: rgba(255, 255, 255, 0.88);
     --glow: #fff3dc;
     --space: 1rem;
-    --radius: 0.5rem; /* NEW VARIABLE ADDED HERE */
+    --radius: 0.5rem;
 }
 
 /* ---------- Reset ---------- */
@@ -147,7 +147,7 @@ mark {
     font-family: inherit; 
     font-size: 1rem;
     border: none;
-    border-radius: var(--radius); /* APPLIED HERE */
+    border-radius: var(--radius);
     cursor: pointer;
     padding: 0.6rem 1.2rem;
     margin: 0.5rem 0.25rem 0 0;
@@ -167,7 +167,7 @@ mark {
     margin: 1rem 0;
     border: 1px solid var(--border);
     border-left: 4px solid hsl(25, 95%, 53%); /* Accent left border */
-    border-radius: var(--radius); /* APPLIED HERE */
+    border-radius: var(--radius);
 }
 
 .card img,
@@ -441,7 +441,7 @@ a.back-to-top {
     padding: 2rem; 
     background-color: var(--surface);
     border: 1px solid var(--border); 
-    border-radius: var(--radius); /* APPLIED HERE */
+    border-radius: var(--radius);
     text-align: center; 
 } 
 nav a:hover {
@@ -499,7 +499,7 @@ margin: 0;
 padding: 0.4rem 0.8rem; 
 background-color: var(--surface);
 border: 1px solid var(--border); 
-border-radius: var(--radius); /* APPLIED HERE */
+border-radius: var(--radius);
 } 
 .skills{
     align-items: center;
@@ -537,4 +537,98 @@ h2 {
 .badge { 
     color: var(--badge-text, white);   /* white is the fallback if --badge-text is 
 not defined */ 
+}
+
+/* ---------- Lab 26: Responsive design ---------- */
+img {
+    max-width: 100%;  /* never wider than its container */
+    height: auto;
+}
+
+fieldset {
+    min-width: 0;     /* fieldsets refuse to shrink by default */
+}
+
+select,
+textarea {
+    max-width: 100%;
+}
+
+.table-wrap {
+    overflow-x: auto; /* the table scrolls inside its own box */
+}
+
+/* ---------- Part C — Media queries ---------- */
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    .hero-text,
+    .hero-text h1,
+    .hero-text .tagline {
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .project-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .screenshot {
+        float: none;
+        width: 100%;
+        margin: 0 0 1rem;
+    }
+
+    section,
+    aside {
+        padding: 1rem;
+    }
+
+    nav a {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+/* ---------- Part D — Other conditions and dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #6ea8ff;       /* lighter blue reads better on dark */
+        --text: #e4e9f0;
+        --muted: #a9b6c6;
+        --bg: #0f1722;
+        --surface: #1b2635;
+        --border: #2c3a4d;
+        --overlay: rgba(15, 23, 34, 0.9);
+        --glow: #3a2e17;
+    }
+
+    mark {
+        color: var(--text);
+    }
+}
+
+/* Your turn: pointer coarse for larger touch targets */
+@media (pointer: coarse) {
+    .btn,
+    nav a {
+        min-height: 44px;
+    }
 }
